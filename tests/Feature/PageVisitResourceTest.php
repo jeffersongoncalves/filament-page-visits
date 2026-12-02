@@ -393,3 +393,25 @@ it('is a read-only resource', function () {
         ->and(PageVisitResource::canDelete($visit))->toBeFalse()
         ->and(PageVisitResource::canDeleteAny())->toBeFalse();
 });
+
+it('renders the charts as ApexCharts options', function () {
+    PageVisitFactory::new()->create(['device_type' => 'desktop', 'status_code' => 200]);
+    PageVisitFactory::new()->create(['device_type' => 'mobile', 'status_code' => 404]);
+
+    $area = livewire(TrafficTrendChart::class)->get('options');
+    $donut = livewire(DevicesChart::class)->get('options');
+    $bars = livewire(StatusCodesChart::class)->get('options');
+    $lines = livewire(ResponseTimeTrendChart::class)->get('options');
+
+    expect($area['chart']['type'])->toBe('area')
+        ->and($area['series'][0]['data'])->toHaveCount(14)
+        ->and($area['xaxis']['categories'])->toHaveCount(14)
+        ->and($area['colors'])->toBe(['#6366f1'])
+        ->and($donut['chart']['type'])->toBe('donut')
+        ->and($donut['series'])->toBe([1, 1])
+        ->and($donut['labels'])->toEqualCanonicalizing(['desktop', 'mobile'])
+        ->and($bars['plotOptions']['bar']['distributed'])->toBeTrue()
+        ->and($bars['colors'])->toHaveCount(6)
+        ->and(collect($lines['series'])->pluck('name')->all())->toBe(['p50', 'p95', 'p99'])
+        ->and(filament()->getDefaultPanel()->hasPlugin('filament-apex-charts'))->toBeTrue();
+});

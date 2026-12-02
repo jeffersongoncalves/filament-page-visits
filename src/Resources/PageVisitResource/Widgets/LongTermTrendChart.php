@@ -2,16 +2,13 @@
 
 namespace JeffersonGoncalves\Filament\PageVisits\Resources\PageVisitResource\Widgets;
 
-use Filament\Widgets\ChartWidget;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use JeffersonGoncalves\LaravelPageVisits\Models\PageVisit;
 
-class LongTermTrendChart extends ChartWidget
+class LongTermTrendChart extends PageVisitsChart
 {
-    protected ?string $pollingInterval = null;
-
     protected int|string|array $columnSpan = 'full';
 
     protected const DAYS = 90;
@@ -32,7 +29,7 @@ class LongTermTrendChart extends ChartWidget
 
     protected function getType(): string
     {
-        return 'line';
+        return 'area';
     }
 
     protected function getData(): array
@@ -60,9 +57,7 @@ class LongTermTrendChart extends ChartWidget
                 [
                     'label' => __('filament-page-visits::resources/page-visit.stats.total_visits'),
                     'data' => $days->map(fn (Carbon $day): int => (int) ($counts[$day->toDateString()] ?? 0))->all(),
-                    'borderColor' => '#22c55e',
-                    'backgroundColor' => 'rgba(34, 197, 94, 0.15)',
-                    'fill' => true,
+                    'color' => '#22c55e',
                 ],
             ],
             'labels' => $days->map(fn (Carbon $day): string => $day->format('d/m'))->all(),
