@@ -2,15 +2,12 @@
 
 namespace JeffersonGoncalves\Filament\PageVisits\Resources\PageVisitResource\Widgets;
 
-use Filament\Widgets\ChartWidget;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use JeffersonGoncalves\LaravelPageVisits\Models\PageVisit;
 
-class TrafficTrendChart extends ChartWidget
+class TrafficTrendChart extends PageVisitsChart
 {
-    protected ?string $pollingInterval = null;
-
     protected int|string|array $columnSpan = 'full';
 
     public function getHeading(): ?string
@@ -20,7 +17,7 @@ class TrafficTrendChart extends ChartWidget
 
     protected function getType(): string
     {
-        return 'line';
+        return 'area';
     }
 
     protected function getData(): array
@@ -45,9 +42,7 @@ class TrafficTrendChart extends ChartWidget
                 [
                     'label' => __('filament-page-visits::resources/page-visit.stats.total_visits'),
                     'data' => $days->map(fn (Carbon $day): int => (int) ($counts[$day->format('Y-m-d')] ?? 0))->all(),
-                    'borderColor' => '#6366f1',
-                    'backgroundColor' => 'rgba(99, 102, 241, 0.2)',
-                    'fill' => true,
+                    'color' => '#6366f1',
                 ],
             ],
             'labels' => $days->map(fn (Carbon $day): string => $day->format('d/m'))->all(),
