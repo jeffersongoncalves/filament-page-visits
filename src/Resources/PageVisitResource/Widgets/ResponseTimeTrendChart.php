@@ -2,15 +2,12 @@
 
 namespace JeffersonGoncalves\Filament\PageVisits\Resources\PageVisitResource\Widgets;
 
-use Filament\Widgets\ChartWidget;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-class ResponseTimeTrendChart extends ChartWidget
+class ResponseTimeTrendChart extends PageVisitsChart
 {
-    protected static ?string $pollingInterval = null;
-
     protected int|string|array $columnSpan = 'full';
 
     protected const DAYS = 90;
@@ -51,9 +48,9 @@ class ResponseTimeTrendChart extends ChartWidget
 
         return [
             'datasets' => [
-                ['label' => 'p50', 'data' => $series('p50'), 'borderColor' => '#22c55e', 'backgroundColor' => '#22c55e'],
-                ['label' => 'p95', 'data' => $series('p95'), 'borderColor' => '#f59e0b', 'backgroundColor' => '#f59e0b'],
-                ['label' => 'p99', 'data' => $series('p99'), 'borderColor' => '#ef4444', 'backgroundColor' => '#ef4444'],
+                ['label' => 'p50', 'data' => $series('p50'), 'color' => '#22c55e'],
+                ['label' => 'p95', 'data' => $series('p95'), 'color' => '#f59e0b'],
+                ['label' => 'p99', 'data' => $series('p99'), 'color' => '#ef4444'],
             ],
             'labels' => $days->map(fn (Carbon $day): string => $day->format('d/m'))->all(),
         ];

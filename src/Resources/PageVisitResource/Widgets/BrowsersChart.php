@@ -2,13 +2,10 @@
 
 namespace JeffersonGoncalves\Filament\PageVisits\Resources\PageVisitResource\Widgets;
 
-use Filament\Widgets\ChartWidget;
 use JeffersonGoncalves\LaravelPageVisits\Models\PageVisit;
 
-class BrowsersChart extends ChartWidget
+class BrowsersChart extends PageVisitsChart
 {
-    protected static ?string $pollingInterval = null;
-
     public function getHeading(): ?string
     {
         return __('filament-page-visits::resources/page-visit.stats.browsers');
@@ -16,7 +13,7 @@ class BrowsersChart extends ChartWidget
 
     protected function getType(): string
     {
-        return 'doughnut';
+        return 'donut';
     }
 
     protected function getData(): array
@@ -33,7 +30,7 @@ class BrowsersChart extends ChartWidget
             'datasets' => [
                 [
                     'data' => $counts->values()->all(),
-                    'backgroundColor' => ['#6366f1', '#22c55e', '#f59e0b', '#ef4444', '#0ea5e9', '#a855f7'],
+                    'color' => ['#6366f1', '#22c55e', '#f59e0b', '#ef4444', '#0ea5e9', '#a855f7'],
                 ],
             ],
             'labels' => $counts->keys()->all(),

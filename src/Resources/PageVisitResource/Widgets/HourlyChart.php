@@ -2,14 +2,11 @@
 
 namespace JeffersonGoncalves\Filament\PageVisits\Resources\PageVisitResource\Widgets;
 
-use Filament\Widgets\ChartWidget;
 use Illuminate\Support\Facades\DB;
 use JeffersonGoncalves\LaravelPageVisits\Models\PageVisit;
 
-class HourlyChart extends ChartWidget
+class HourlyChart extends PageVisitsChart
 {
-    protected static ?string $pollingInterval = null;
-
     public function getHeading(): ?string
     {
         return __('filament-page-visits::resources/page-visit.stats.hourly');
@@ -44,7 +41,7 @@ class HourlyChart extends ChartWidget
                 [
                     'label' => __('filament-page-visits::resources/page-visit.stats.total_visits'),
                     'data' => array_map(fn (int $hour): int => (int) ($counts[$hour] ?? 0), $labels),
-                    'backgroundColor' => '#6366f1',
+                    'color' => '#6366f1',
                 ],
             ],
             'labels' => array_map(fn (int $hour): string => sprintf('%02d:00', $hour), $labels),
