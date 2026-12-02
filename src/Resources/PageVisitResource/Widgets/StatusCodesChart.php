@@ -2,14 +2,11 @@
 
 namespace JeffersonGoncalves\Filament\PageVisits\Resources\PageVisitResource\Widgets;
 
-use Filament\Widgets\ChartWidget;
 use Illuminate\Support\Facades\DB;
 use JeffersonGoncalves\LaravelPageVisits\Models\PageVisit;
 
-class StatusCodesChart extends ChartWidget
+class StatusCodesChart extends PageVisitsChart
 {
-    protected static ?string $pollingInterval = null;
-
     public function getHeading(): ?string
     {
         return __('filament-page-visits::resources/page-visit.stats.status_codes');
@@ -46,7 +43,7 @@ class StatusCodesChart extends ChartWidget
                 [
                     'label' => __('filament-page-visits::resources/page-visit.stats.total_visits'),
                     'data' => array_map(fn (string $label): int => (int) ($counts[$label] ?? 0), $labels),
-                    'backgroundColor' => ['#22c55e', '#0ea5e9', '#f59e0b', '#ef4444', '#94a3b8', '#a855f7'],
+                    'color' => ['#22c55e', '#0ea5e9', '#f59e0b', '#ef4444', '#94a3b8', '#a855f7'],
                 ],
             ],
             'labels' => $labels,

@@ -6,6 +6,7 @@ use Filament\Contracts\Plugin;
 use Filament\Panel;
 use JeffersonGoncalves\Filament\PageVisits\Pages\MetricsPage;
 use JeffersonGoncalves\Filament\PageVisits\Resources\PageVisitResource;
+use Leandrocfe\FilamentApexCharts\FilamentApexChartsPlugin;
 
 class FilamentPageVisitsPlugin implements Plugin
 {
@@ -25,6 +26,11 @@ class FilamentPageVisitsPlugin implements Plugin
             ->pages([
                 MetricsPage::class,
             ]);
+
+        // The metrics charts are ApexCharts widgets, whose view looks this plugin up on the panel.
+        if (! $panel->hasPlugin('filament-apex-charts')) {
+            $panel->plugin(FilamentApexChartsPlugin::make());
+        }
     }
 
     public function boot(Panel $panel): void {}
