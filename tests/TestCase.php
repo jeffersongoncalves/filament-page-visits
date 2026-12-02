@@ -19,6 +19,7 @@ use JeffersonGoncalves\Filament\PageVisits\FilamentPageVisitsServiceProvider;
 use JeffersonGoncalves\Filament\PageVisits\Tests\Fixtures\TestPanelProvider;
 use JeffersonGoncalves\LaravelPageVisits\LaravelPageVisitsServiceProvider;
 use JeffersonGoncalves\PestPluginDatabaseMigrations\LoadsPackageMigrations;
+use Leandrocfe\FilamentApexCharts\FilamentApexChartsServiceProvider;
 use Livewire\LivewireServiceProvider;
 use Livewire\Mechanisms\DataStore;
 use Orchestra\Testbench\TestCase as Orchestra;
@@ -62,6 +63,7 @@ abstract class TestCase extends Orchestra
             TablesServiceProvider::class,
             WidgetsServiceProvider::class,
             FilamentServiceProvider::class,
+            FilamentApexChartsServiceProvider::class,
             LaravelPageVisitsServiceProvider::class,
             FilamentPageVisitsServiceProvider::class,
             TestPanelProvider::class,
