@@ -89,7 +89,7 @@ class PageVisitsTable
                         ->all()),
 
                 Filter::make('visited_at')
-                    ->schema([
+                    ->form([
                         DatePicker::make('visited_from')
                             ->label(__('filament-page-visits::resources/page-visit.filters.visited_from')),
                         DatePicker::make('visited_until')
