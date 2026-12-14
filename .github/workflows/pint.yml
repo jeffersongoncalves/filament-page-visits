@@ -2,7 +2,7 @@ name: Fix PHP code styling
 
 on:
   push:
-    branches: [3.x, main]
+    branches: [4.x, main]
 
 permissions:
   contents: write
